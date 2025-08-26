@@ -1,0 +1,127 @@
+/* sidebar.css - injected into ChatGPT page */
+
+/* Isolated container for the pin section - using specific ID to avoid conflicts */
+#cgpt-pinned-container {
+  margin: 8px 8px 12px 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  font-family: inherit;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/* Header section with title and controls */
+#cgpt-pinned-container .pinnable-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* List of pinned items */
+#cgpt-pinned-container .pinnable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Individual pinned item */
+#cgpt-pinned-container .pinnable-item {
+  display: flex;
+  align-items: center; /* Ensures vertical alignment */
+  justify-content: space-between;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#cgpt-pinned-container .pinnable-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Chat title inside pinned item */
+#cgpt-pinned-container .pinnable-item .title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-right: 8px;
+  flex: 1;
+  font-size: 13px;
+}
+
+/* Unpin button styles (emoji/SVG centered perfectly) */
+#cgpt-pinned-container .pinnable-item .unpin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  font-size: 16px;
+  position: relative;
+  top: -1px; /* Adjust if emoji is still off-center */
+}
+
+/* Menu item inside three-dot menu */
+#cgpt-pinned-container .pinnable-menu-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+/* Pin button styles - isolated to avoid conflicts */
+.pin-button {
+  margin-left: 4px !important;
+  font-size: 12px !important;
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 2px !important;
+  border-radius: 3px !important;
+  color: inherit !important;
+  transition: all 0.2s ease !important;
+  opacity: 0.8 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  line-height: 1 !important;
+}
+
+.pin-button:hover {
+  opacity: 1 !important;
+  transform: scale(1.1) !important;
+}
+
+/* Ensure pin buttons are visible in different themes */
+.pin-button[data-chat-id] {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Ensure our elements don't inherit unwanted styles from ChatGPT */
+#cgpt-pinned-container * {
+  box-sizing: border-box;
+}
+
+#cgpt-pinned-container button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Prevent any React interference */
+#cgpt-pinned-container {
+  contain: layout style paint;
+}

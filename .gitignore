@@ -1,0 +1,62 @@
+# OS-specific
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# IDE/editors
+.vscode/
+.vscode-insiders/
+.idea/
+*.iml
+*.swp
+*.swo
+
+# Logs and temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.temp/
+.tmp/
+
+# Dependencies/build
+node_modules/
+dist/
+build/
+
+# Archives/bundles
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Env/config
+.env
+.env.*
+
+# Chrome extension artifacts
+*.crx
+*.pem
+
+# Ignore anything outside this folder (safety for nested repos)
+/*
+!/.gitignore
+!/manifest.json
+!/content.js
+!/service-worker.js
+!/popup.html
+!/popup.js
+!/sidebar.css
+!/icons/
+!/README.md
+!/DEVELOPER_NOTES.md
